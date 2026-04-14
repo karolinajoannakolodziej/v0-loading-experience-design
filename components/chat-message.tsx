@@ -20,12 +20,12 @@ export function ChatMessage({
   const isUser = variant === 'user';
   
   return (
-    <div className={`flex ${isUser ? 'justify-end' : 'justify-start'}`}>
+    <div className={`flex ${isUser ? 'justify-end' : 'justify-start'} animate-fade-in-up`}>
       {variant === 'assistant' && isLoading ? (
         <GradientPulseLoader elapsedTime={elapsedTime} />
       ) : (
         <MessageBubble variant={variant}>
-          <p className="text-sm leading-relaxed">{content}</p>
+          <p className="text-sm leading-relaxed font-semibold">{content}</p>
         </MessageBubble>
       )}
     </div>

@@ -51,7 +51,7 @@ export function GradientPulseLoader({ elapsedTime, totalTime = 20000, isComplete
                   : 'w-2 h-2 bg-slate-400 animate-pulse-slow'
               }`}
               style={{
-                animationDelay: `${i * 0.1}s`
+                animationDelay: `${i * 0.15}s`
               }}
             />
           ))}
