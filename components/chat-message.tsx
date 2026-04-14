@@ -25,7 +25,7 @@ export function ChatMessage({
         <GradientPulseLoader elapsedTime={elapsedTime} />
       ) : (
         <MessageBubble variant={variant}>
-          <p className="text-sm leading-relaxed font-semibold">{content}</p>
+          <p className="text-sm leading-relaxed font-medium">{content}</p>
         </MessageBubble>
       )}
     </div>
