@@ -13,7 +13,7 @@ export function MessageBubble({ variant, children }: MessageBubbleProps) {
   return (
     <div className={`flex ${isUser ? 'justify-end' : 'justify-start'} max-w-2xl`}>
       <div
-        className={`px-5 py-3 rounded-2xl shadow-sm transition-all ${
+        className={`px-5 py-3 rounded-2xl shadow-lg transition-all ${
           isUser
             ? 'bg-slate-800 text-white rounded-br-sm'
             : 'bg-white text-slate-900 rounded-bl-sm border border-slate-200'
