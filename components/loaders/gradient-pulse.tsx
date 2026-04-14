@@ -11,9 +11,10 @@ const PHASE_2_THRESHOLD = 0.75;
 interface GradientPulseLoaderProps {
   elapsedTime: number;
   totalTime?: number;
+  isComplete?: boolean;
 }
 
-export function GradientPulseLoader({ elapsedTime, totalTime = 20000 }: GradientPulseLoaderProps) {
+export function GradientPulseLoader({ elapsedTime, totalTime = 20000, isComplete = false }: GradientPulseLoaderProps) {
   const [messageIndex, setMessageIndex] = useState(0);
   const phase2StartTime = totalTime * PHASE_2_THRESHOLD;
   const isPhase2 = elapsedTime >= phase2StartTime;
@@ -31,9 +32,11 @@ export function GradientPulseLoader({ elapsedTime, totalTime = 20000 }: Gradient
 
   return (
     <div className={`rounded-2xl transition-all max-w-2xl overflow-hidden ${
-      isPhase2 
-        ? 'shadow-lg bg-slate-800 animate-pulse-intense'
-        : 'shadow-lg bg-gradient-to-r from-slate-100 to-slate-50'
+      isComplete
+        ? 'animate-pulse-fade-out'
+        : isPhase2 
+          ? 'shadow-lg bg-slate-800 animate-pulse-intense'
+          : 'shadow-lg bg-gradient-to-r from-slate-100 to-slate-50'
     }`}
     >
       <div className="px-5 py-3 flex items-center gap-3">
@@ -58,7 +61,7 @@ export function GradientPulseLoader({ elapsedTime, totalTime = 20000 }: Gradient
         <p className={`transition-all duration-300 font-semibold whitespace-nowrap ${
           isPhase2
             ? 'text-white text-sm'
-            : 'text-slate-600 text-sm font-medium'
+            : 'text-slate-600 text-sm'
         }`}>
           {currentMessage}
         </p>

@@ -231,12 +231,23 @@
 
   @keyframes pulse-intense {
     0%, 100% {
-      opacity: 0.3;
-      transform: scale(0.9);
+      opacity: 0.5;
+      transform: scale(1);
     }
     50% {
       opacity: 1;
-      transform: scale(1.1);
+      transform: scale(1.05);
+    }
+  }
+
+  @keyframes pulse-fade-out {
+    0% {
+      opacity: 1;
+      transform: scale(1);
+    }
+    100% {
+      opacity: 0;
+      transform: scale(0.98);
     }
   }
 
@@ -278,7 +289,11 @@
   }
 
   .animate-pulse-intense {
-    animation: pulse-intense 0.8s ease-in-out infinite;
+    animation: pulse-intense 1.2s ease-in-out infinite;
+  }
+
+  .animate-pulse-fade-out {
+    animation: pulse-fade-out 0.6s ease-out forwards;
   }
 
   .animate-reveal-pulse {
