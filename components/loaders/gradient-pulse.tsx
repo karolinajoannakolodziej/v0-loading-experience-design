@@ -58,7 +58,7 @@ export function GradientPulseLoader({ elapsedTime, totalTime = 20000, isComplete
         </div>
 
         {/* Message text */}
-        <p className={`transition-all duration-300 font-semibold whitespace-nowrap ${
+        <p className={`transition-all duration-300 font-medium whitespace-nowrap ${
           isPhase2
             ? 'text-white text-sm'
             : 'text-slate-600 text-sm'
