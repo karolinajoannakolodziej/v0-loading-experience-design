@@ -128,7 +128,11 @@ export function ChatContainer() {
             <button
               onClick={handleSendMessage}
               disabled={!inputValue.trim() || isLoading}
-              className="absolute right-2 p-2 rounded-full bg-slate-400 hover:bg-slate-500 disabled:bg-slate-300 disabled:cursor-not-allowed transition-colors text-white"
+              className={`absolute right-2 p-2 rounded-full transition-colors text-white ${
+                inputValue.trim() && !isLoading
+                  ? 'bg-slate-800 hover:bg-slate-900'
+                  : 'bg-slate-300 disabled:cursor-not-allowed'
+              }`}
             >
               <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
                 <path d="M7 10l5-5 5 5M12 15V5" stroke="currentColor" strokeWidth="2" fill="none" strokeLinecap="round" strokeLinejoin="round" />
