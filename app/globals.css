@@ -171,6 +171,24 @@
     }
   }
 
+  @keyframes phase-3 {
+    0% {
+      transform: scale(1);
+      opacity: 1;
+      box-shadow: 0 0 0 0 rgba(71, 85, 105, 0.4);
+    }
+    50% {
+      transform: scale(1.05);
+      opacity: 1;
+      box-shadow: 0 0 0 6px rgba(71, 85, 105, 0);
+    }
+    100% {
+      transform: scale(1);
+      opacity: 1;
+      box-shadow: 0 0 0 0 rgba(71, 85, 105, 0);
+    }
+  }
+
   @keyframes fade-in-out {
     0% {
       opacity: 0;
@@ -192,6 +210,10 @@
 
   .animate-phase-2 {
     animation: phase-2 2.5s cubic-bezier(0.4, 0.0, 0.2, 1) infinite;
+  }
+
+  .animate-phase-3 {
+    animation: phase-3 1.5s cubic-bezier(0.36, 0, 0.66, 1) infinite;
   }
 
   .animate-fade-in-out {
