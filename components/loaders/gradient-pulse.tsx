@@ -30,59 +30,43 @@ export function GradientPulseLoader({ elapsedTime, totalTime = 20000 }: Gradient
   }, []);
 
   return (
-    <div className="w-full max-w-sm">
-      {/* Gradient pulse container */}
-      <div className={`relative overflow-hidden rounded-xl transition-all duration-500 ${
-        isPhase2 
-          ? 'scale-105 shadow-2xl shadow-blue-300'
-          : 'scale-100 shadow-lg'
-      }`}>
-        <div className={`bg-gradient-to-r p-8 rounded-xl text-center transition-all ${
+    <div className={`rounded-2xl shadow-sm transition-all max-w-2xl ${
+      isPhase2 
+        ? 'scale-105 shadow-2xl shadow-blue-300 bg-gradient-to-r from-blue-500 via-cyan-500 to-blue-500'
+        : 'scale-100 shadow-lg bg-gradient-to-r from-slate-100 to-slate-50'
+    }`}
+    style={{
+      animation: isPhase2 ? 'gradient-shift 2s ease-in-out infinite' : 'none'
+    }}
+    >
+      <div className="px-5 py-3 flex items-center gap-3">
+        {/* Animated dots */}
+        <div className="flex gap-2 flex-shrink-0">
+          {[0, 1, 2].map((i) => (
+            <div
+              key={i}
+              className={`rounded-full transition-all ${
+                isPhase2
+                  ? 'w-3 h-3 bg-white'
+                  : 'w-2 h-2 bg-slate-400'
+              }`}
+              style={{
+                animation: isPhase2 ? `bounce 0.8s ease-in-out infinite` : `pulse-slow 2s ease-in-out infinite`,
+                animationDelay: `${i * 0.15}s`
+              }}
+            />
+          ))}
+        </div>
+
+        {/* Message text */}
+        <p className={`transition-all duration-300 font-medium whitespace-nowrap ${
           isPhase2
-            ? 'from-blue-500 via-cyan-500 to-blue-500 bg-[length:200%_100%]'
-            : 'from-slate-100 to-slate-50 bg-[length:100%_100%]'
-        }`}
-        style={{
-          animation: isPhase2 ? 'gradient-shift 2s ease-in-out infinite' : 'none'
-        }}
-        >
-          {/* Animated dots */}
-          <div className="flex justify-center gap-2 mb-4">
-            {[0, 1, 2].map((i) => (
-              <div
-                key={i}
-                className={`rounded-full transition-all ${
-                  isPhase2
-                    ? 'w-3 h-3 bg-white animate-pulse'
-                    : 'w-2 h-2 bg-slate-400'
-                }`}
-                style={{
-                  animation: isPhase2 ? `bounce 1s ease-in-out infinite` : `pulse-slow 2s ease-in-out infinite`,
-                  animationDelay: `${i * 0.2}s`
-                }}
-              />
-            ))}
-          </div>
-
-          {/* Message text */}
-          <p className={`transition-all duration-300 font-medium ${
-            isPhase2
-              ? 'text-white text-base'
-              : 'text-slate-600 text-sm'
-          }`}>
-            {currentMessage}
-          </p>
-        </div>
+            ? 'text-white text-sm'
+            : 'text-slate-600 text-sm'
+        }`}>
+          {currentMessage}
+        </p>
       </div>
-
-      {/* Phase indicator */}
-      {isPhase2 && (
-        <div className="mt-4 text-center">
-          <p className="text-xs text-blue-600 font-medium animate-pulse">
-            ✨ Finalizing response
-          </p>
-        </div>
-      )}
     </div>
   );
 }
