@@ -32,12 +32,9 @@ export function GradientPulseLoader({ elapsedTime, totalTime = 20000 }: Gradient
   return (
     <div className={`rounded-2xl transition-all max-w-2xl overflow-hidden ${
       isPhase2 
-        ? 'shadow-lg shadow-slate-300 bg-gradient-to-r from-slate-400 via-slate-300 to-slate-400 animate-pulse-intense'
+        ? 'shadow-lg bg-slate-800 animate-pulse-intense'
         : 'shadow-lg bg-gradient-to-r from-slate-100 to-slate-50'
     }`}
-    style={{
-      animation: isPhase2 ? 'gradient-shift 1.5s ease-in-out infinite' : 'none'
-    }}
     >
       <div className="px-5 py-3 flex items-center gap-3">
         {/* Animated dots */}
@@ -47,7 +44,7 @@ export function GradientPulseLoader({ elapsedTime, totalTime = 20000 }: Gradient
               key={i}
               className={`rounded-full transition-all ${
                 isPhase2
-                  ? 'w-3 h-3 bg-slate-700 animate-pulse-intense'
+                  ? 'w-3 h-3 bg-white animate-pulse-intense'
                   : 'w-2 h-2 bg-slate-400 animate-pulse-slow'
               }`}
               style={{
@@ -58,10 +55,10 @@ export function GradientPulseLoader({ elapsedTime, totalTime = 20000 }: Gradient
         </div>
 
         {/* Message text */}
-        <p className={`transition-all duration-300 font-medium whitespace-nowrap ${
+        <p className={`transition-all duration-300 font-semibold whitespace-nowrap ${
           isPhase2
-            ? 'text-slate-900 text-sm font-semibold'
-            : 'text-slate-600 text-sm'
+            ? 'text-white text-sm'
+            : 'text-slate-600 text-sm font-medium'
         }`}>
           {currentMessage}
         </p>

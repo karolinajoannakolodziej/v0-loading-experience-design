@@ -17,8 +17,10 @@ export function ChatMessage({
   isLoading = false,
   elapsedTime = 0,
 }: ChatMessageProps) {
+  const isUser = variant === 'user';
+  
   return (
-    <div className="flex justify-start">
+    <div className={`flex ${isUser ? 'justify-end' : 'justify-start'}`}>
       {variant === 'assistant' && isLoading ? (
         <GradientPulseLoader elapsedTime={elapsedTime} />
       ) : (
