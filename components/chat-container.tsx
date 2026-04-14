@@ -43,7 +43,7 @@ export function ChatContainer() {
       setElapsedTime((prev) => {
         const newTime = prev + 100;
         if (newTime >= LOADING_DURATION) {
-          // Add final message first, then stop loading
+          // Add final message
           setMessages((prev) => [
             ...prev,
             {
