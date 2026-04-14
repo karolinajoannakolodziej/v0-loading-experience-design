@@ -47,7 +47,7 @@ export function GradientPulseLoader({ elapsedTime, totalTime = 20000, isComplete
               key={i}
               className={`rounded-full transition-all ${
                 isPhase2
-                  ? 'w-3 h-3 bg-white animate-pulse-intense'
+                  ? 'w-2 h-2 bg-white animate-pulse-intense'
                   : 'w-2 h-2 bg-slate-400 animate-pulse-slow'
               }`}
               style={{
@@ -61,7 +61,7 @@ export function GradientPulseLoader({ elapsedTime, totalTime = 20000, isComplete
         <p className={`transition-all duration-300 font-medium whitespace-nowrap ${
           isPhase2
             ? 'text-white text-sm'
-            : 'text-slate-600 text-sm'
+            : 'text-slate-900 text-sm'
         }`}>
           {currentMessage}
         </p>
