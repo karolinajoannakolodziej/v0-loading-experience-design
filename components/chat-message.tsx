@@ -2,7 +2,7 @@
 
 import { ReactNode } from 'react';
 import { MessageBubble } from './ui/message-bubble';
-import { AnimatedLoading } from './ui/animated-loading';
+import { GradientPulseLoader } from './loaders/gradient-pulse';
 
 interface ChatMessageProps {
   variant: 'user' | 'assistant';
@@ -20,7 +20,7 @@ export function ChatMessage({
   return (
     <div className="flex justify-start">
       {variant === 'assistant' && isLoading ? (
-        <AnimatedLoading elapsedTime={elapsedTime} />
+        <GradientPulseLoader elapsedTime={elapsedTime} />
       ) : (
         <MessageBubble variant={variant}>
           <p className="text-sm leading-relaxed">{content}</p>

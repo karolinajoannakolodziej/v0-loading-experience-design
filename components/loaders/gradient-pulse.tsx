@@ -5,13 +5,18 @@ import { useState, useEffect } from 'react';
 const MESSAGES_PHASE_1 = ['Thinking…', 'Composing…', 'Crafting…', 'Working…'];
 const MESSAGES_PHASE_2 = ['Revealing now…', 'Here it comes…', 'Incoming…'];
 
+// Phase 2 starts at 75% of total loading time (25% reserved for reveal)
+const PHASE_2_THRESHOLD = 0.75;
+
 interface GradientPulseLoaderProps {
   elapsedTime: number;
+  totalTime?: number;
 }
 
-export function GradientPulseLoader({ elapsedTime }: GradientPulseLoaderProps) {
+export function GradientPulseLoader({ elapsedTime, totalTime = 20000 }: GradientPulseLoaderProps) {
   const [messageIndex, setMessageIndex] = useState(0);
-  const isPhase2 = elapsedTime >= 15000;
+  const phase2StartTime = totalTime * PHASE_2_THRESHOLD;
+  const isPhase2 = elapsedTime >= phase2StartTime;
   
   const messages = isPhase2 ? MESSAGES_PHASE_2 : MESSAGES_PHASE_1;
   const currentMessage = messages[messageIndex % messages.length];
