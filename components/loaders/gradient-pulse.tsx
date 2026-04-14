@@ -30,13 +30,13 @@ export function GradientPulseLoader({ elapsedTime, totalTime = 20000 }: Gradient
   }, []);
 
   return (
-    <div className={`rounded-2xl shadow-sm transition-all max-w-2xl ${
+    <div className={`rounded-2xl transition-all max-w-2xl overflow-hidden ${
       isPhase2 
-        ? 'scale-105 shadow-2xl shadow-blue-300 bg-gradient-to-r from-blue-500 via-cyan-500 to-blue-500'
+        ? 'scale-110 shadow-2xl shadow-blue-400 bg-gradient-to-r from-blue-500 via-cyan-500 to-blue-500 animate-pulse-intense'
         : 'scale-100 shadow-lg bg-gradient-to-r from-slate-100 to-slate-50'
     }`}
     style={{
-      animation: isPhase2 ? 'gradient-shift 2s ease-in-out infinite' : 'none'
+      animation: isPhase2 ? 'gradient-shift 1.5s ease-in-out infinite' : 'none'
     }}
     >
       <div className="px-5 py-3 flex items-center gap-3">
@@ -47,12 +47,11 @@ export function GradientPulseLoader({ elapsedTime, totalTime = 20000 }: Gradient
               key={i}
               className={`rounded-full transition-all ${
                 isPhase2
-                  ? 'w-3 h-3 bg-white'
-                  : 'w-2 h-2 bg-slate-400'
+                  ? 'w-3 h-3 bg-white animate-pulse-intense'
+                  : 'w-2 h-2 bg-slate-400 animate-pulse-slow'
               }`}
               style={{
-                animation: isPhase2 ? `bounce 0.8s ease-in-out infinite` : `pulse-slow 2s ease-in-out infinite`,
-                animationDelay: `${i * 0.15}s`
+                animationDelay: `${i * 0.1}s`
               }}
             />
           ))}
@@ -61,7 +60,7 @@ export function GradientPulseLoader({ elapsedTime, totalTime = 20000 }: Gradient
         {/* Message text */}
         <p className={`transition-all duration-300 font-medium whitespace-nowrap ${
           isPhase2
-            ? 'text-white text-sm'
+            ? 'text-white text-sm font-semibold'
             : 'text-slate-600 text-sm'
         }`}>
           {currentMessage}

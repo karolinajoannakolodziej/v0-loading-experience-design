@@ -222,7 +222,7 @@
 
   @keyframes pulse-slow {
     0%, 100% {
-      opacity: 0.6;
+      opacity: 0.4;
     }
     50% {
       opacity: 1;
@@ -231,10 +231,12 @@
 
   @keyframes pulse-intense {
     0%, 100% {
-      opacity: 0.5;
+      opacity: 0.3;
+      transform: scale(0.9);
     }
     50% {
       opacity: 1;
+      transform: scale(1.1);
     }
   }
 
@@ -259,11 +261,27 @@
     }
   }
 
+  @keyframes reveal-pulse {
+    0% {
+      box-shadow: 0 0 0 0 rgba(59, 130, 246, 0.7), inset 0 0 20px rgba(139, 92, 246, 0.3);
+    }
+    50% {
+      box-shadow: 0 0 0 10px rgba(59, 130, 246, 0), inset 0 0 30px rgba(139, 92, 246, 0.5);
+    }
+    100% {
+      box-shadow: 0 0 0 0 rgba(59, 130, 246, 0.7), inset 0 0 20px rgba(139, 92, 246, 0.3);
+    }
+  }
+
   .animate-pulse-slow {
     animation: pulse-slow 2.5s ease-in-out infinite;
   }
 
   .animate-pulse-intense {
-    animation: pulse-intense 1.2s ease-in-out infinite;
+    animation: pulse-intense 0.8s ease-in-out infinite;
+  }
+
+  .animate-reveal-pulse {
+    animation: reveal-pulse 2s ease-in-out infinite;
   }
 }
